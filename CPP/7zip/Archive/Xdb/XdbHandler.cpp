@@ -529,7 +529,8 @@ Z7_COM7F_IMF(CHandler::Open(IInStream* stream, const UInt64*, IArchiveOpenCallba
 {
     COM_TRY_BEGIN
     CMyComPtr<IArchiveOpenVolumeCallback> volumeCallback;
-    callback->QueryInterface(IID_IArchiveOpenVolumeCallback, (void**)&volumeCallback);
+    if (callback) // may be null
+        callback->QueryInterface(IID_IArchiveOpenVolumeCallback, (void**)&volumeCallback);
 
     if (volumeCallback)
     {

@@ -7,16 +7,20 @@
 namespace NArchive {
 namespace NXdb {
 
-constexpr Byte k_Signature[]{0}; //unused
+IMP_CreateArcIn
+IMP_CreateArcOut
 
-REGISTER_ARC_IO(
+// No signature. REGISTER_ARC_IO would take its size from the array, so even a dummy {0} is
+// published as the signature 00, and Far's ArcLite then tries to open the file at every zero byte.
+REGISTER_ARC_R(
     "xdb",
     "",
     nullptr,         // AddExt
     0xB0,            // Id
-    k_Signature, 0,  // Signature and SignatureSize
+    0, nullptr, 0,   // SignatureSize, Signature and SignatureOffset
     0,               // Flags
     0,               // Time flags
+    CreateArc, CreateArcOut,
     nullptr)         // IsArc function
 
 } // NXdb
